@@ -1,0 +1,10 @@
+# Shopware CLI configuration for the store validation.
+compatibility_date: "2026-02-11"
+
+validation:
+  ignore:
+    # The plugin's purpose is to manage the local FrankenPHP installation: it clears var/cache and writes
+    # its own status and log files. This cannot be done through Flysystem, so these local file operations
+    # are intentional and excluded only in this one service class.
+    - identifier: phpstan/shopware.forbidLocalDiskWrite
+      path: src/Service/FrankenPHPService.php

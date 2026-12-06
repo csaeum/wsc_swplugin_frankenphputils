@@ -2,6 +2,15 @@
 
 declare(strict_types=1);
 
+/*
+ * This file is part of wsc_swplugin_frankenphputils.
+ *
+ * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ *
+ * This source file is subject to the GNU Affero General Public License v3
+ * that is bundled with this source code in the file LICENSE.
+ */
+
 namespace WSC\WSC_SWPlugin_FrankenPHPUtils\Service;
 
 use Psr\Log\LoggerInterface;
@@ -211,6 +220,9 @@ class FrankenPHPService
         $this->log('info', 'PHP In-Memory-Cache geleert (Realpath-Cache, OPcache)', ['triggered_by' => $triggeredBy]);
     }
 
+    /**
+     * @param list<string> $command
+     */
     private function runConsoleCommand(array $command, string $triggeredBy): bool
     {
         $consolePath = $this->projectDir . '/bin/console';
@@ -256,6 +268,8 @@ class FrankenPHPService
     {
         $phpBinary = PHP_BINARY;
 
+        // In worker mode PHP_BINARY is empty at runtime, PHPStan only knows the non-empty compile-time type.
+        // @phpstan-ignore identical.alwaysFalse
         if ('' === $phpBinary || str_contains(basename($phpBinary), 'frankenphp')) {
             return ['frankenphp', 'php-cli', $consolePath];
         }
@@ -263,6 +277,9 @@ class FrankenPHPService
         return [$phpBinary, $consolePath];
     }
 
+    /**
+     * @param array<string, mixed> $context
+     */
     private function log(string $level, string $message, array $context = []): void
     {
         if (!(bool) $this->getConfig('enableLogging', true)) {
@@ -277,6 +294,9 @@ class FrankenPHPService
         $this->writePluginLog($level, $message, $context);
     }
 
+    /**
+     * @param array<string, mixed> $context
+     */
     private function writePluginLog(string $level, string $message, array $context = []): void
     {
         $logDir = $this->getLogDir();
@@ -297,6 +317,9 @@ class FrankenPHPService
         @file_put_contents($logDir . '/' . self::LOG_FILE, $line, FILE_APPEND | LOCK_EX);
     }
 
+    /**
+     * @param array<string, bool> $results
+     */
     private function writeStatus(string $action, string $triggeredBy, bool $success, array $results = [], ?string $error = null): void
     {
         $logDir = $this->getLogDir();

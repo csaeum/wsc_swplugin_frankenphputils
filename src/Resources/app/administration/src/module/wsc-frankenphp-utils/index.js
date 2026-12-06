@@ -1,7 +1,13 @@
+/*
+ * This file is part of wsc_swplugin_frankenphputils.
+ *
+ * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ *
+ * This source file is subject to the GNU Affero General Public License v3
+ * that is bundled with this source code in the file LICENSE.
+ */
+
 import './page/wsc-frankenphp-utils-index';
-import deDE from './snippet/de-DE.json';
-import enGB from './snippet/en-GB.json';
-import frFR from './snippet/fr-FR.json';
 
 const { Module } = Shopware;
 
@@ -13,11 +19,6 @@ Module.register('wsc-frankenphp-utils', {
     color: '#F19D35',
     icon: 'regular-tools',
 
-    snippets: {
-        'de-DE': deDE,
-        'en-GB': enGB,
-        'fr-FR': frFR,
-    },
 
     routes: {
         index: {

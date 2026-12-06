@@ -2,6 +2,15 @@
 
 declare(strict_types=1);
 
+/*
+ * This file is part of wsc_swplugin_frankenphputils.
+ *
+ * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ *
+ * This source file is subject to the GNU Affero General Public License v3
+ * that is bundled with this source code in the file LICENSE.
+ */
+
 namespace WSC\WSC_SWPlugin_FrankenPHPUtils\Subscriber;
 
 use Shopware\Core\Framework\Plugin\Event\PluginPostActivateEvent;
@@ -66,7 +75,10 @@ class PluginLifecycleSubscriber implements EventSubscriberInterface
         $this->handleLifecycleEvent('update:' . $pluginName);
     }
 
-    public function onThemeCopyToLive(ThemeCopyToLiveEvent $event): void
+    /**
+     * The event only exists in some Shopware versions (see getSubscribedEvents), so it is typed as object.
+     */
+    public function onThemeCopyToLive(object $event): void
     {
         $this->handleLifecycleEvent('theme_copy_to_live');
     }
