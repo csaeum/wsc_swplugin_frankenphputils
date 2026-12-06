@@ -1,0 +1,49 @@
+{
+    "wsc-frankenphp-utils": {
+        "title": "WSC FrankenPHP Utils",
+        "description": "FrankenPHP worker management and cache control",
+        "info": "This plugin automates FrankenPHP worker restarts on plugin events (install, update, activate, deactivate, uninstall). Both actions always delete the entire var/cache directory, run cache:warmup, clear all cache pools (incl. Redis) and clear OPcache – equivalent to a full container restart.",
+        "card": {
+            "actions": {
+                "title": "What do the buttons do?"
+            },
+            "status": {
+                "title": "Latest FrankenPHP Utils status"
+            }
+        },
+        "actions": {
+            "restart": "Restart Workers",
+            "restartHint": "Deletes the entire var/cache directory (including compiled container), runs cache:warmup, clears all cache pools (incl. Redis TagAware), clears OPcache and gracefully restarts all FrankenPHP workers. Equivalent to a full container restart.",
+            "fullDeploy": "Full Deploy",
+            "fullDeployHint": "Same as \"Restart Workers\" – additionally runs bin/console theme:compile beforehand. Useful after theme changes."
+        },
+        "results": {
+            "cache": "Cache",
+            "theme": "Theme",
+            "restart": "Restart",
+            "failed": "Failed"
+        },
+        "status": {
+            "success": "Last action successful",
+            "error": "Last action completed with errors",
+            "empty": "No action has been logged by this plugin yet.",
+            "action": "Action",
+            "triggeredBy": "Triggered by",
+            "time": "Time",
+            "results": "Result",
+            "errorDetails": "Error details",
+            "actions": {
+                "restart": "Restart workers",
+                "fullDeploy": "Full deploy",
+                "cacheWarmup": "cache:warmup",
+                "themeCompile": "theme:compile"
+            }
+        },
+        "notifications": {
+            "restartSuccess": "var/cache cleared, OPcache reset and workers restarted successfully",
+            "restartError": "Error restarting workers – check log for details",
+            "fullDeploySuccess": "Full deploy completed successfully",
+            "fullDeployError": "Full deploy completed with errors – check log for details"
+        }
+    }
+}
