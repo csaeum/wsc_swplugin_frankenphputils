@@ -1,9 +1,9 @@
 {
     "name": "wsc/wsc-swplugin-frankenphputils",
     "description": "WSC FrankenPHP Utils - Automatischer Worker-Neustart bei Plugin-Lifecycle-Events",
-    "version": "1.1.2",
+    "version": "2026.12.1",
     "type": "shopware-platform-plugin",
-    "license": "GPL-3.0-or-later",
+    "license": "AGPL-3.0-or-later",
     "authors": [
         {
             "name": "Christian Säum",
@@ -17,8 +17,8 @@
     },
     "extra": {
         "description": {
-            "de-DE": "Automatischer FrankenPHP Worker-Neustart und Cache-Management bei Plugin-Lifecycle-Events",
-            "en-GB": "Automatic FrankenPHP worker restart and cache management on plugin lifecycle events"
+            "de-DE": "Startet FrankenPHP-Worker nach Plugin-Änderungen automatisch neu, leert Cache und OPcache und kompiliert das Theme. Alle Aktionen laufen auch manuell aus der Administration.",
+            "en-GB": "Automatically restarts FrankenPHP workers after plugin changes, clears the cache and OPcache and compiles the theme. All actions can also be started manually from the administration."
         },
         "label": {
             "de-DE": "WSC | FrankenPHP Utils",

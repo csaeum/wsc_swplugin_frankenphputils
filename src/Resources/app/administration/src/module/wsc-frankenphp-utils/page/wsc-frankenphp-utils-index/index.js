@@ -1,3 +1,12 @@
+/*
+ * This file is part of wsc_swplugin_frankenphputils.
+ *
+ * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ *
+ * This source file is subject to the GNU Affero General Public License v3
+ * that is bundled with this source code in the file LICENSE.
+ */
+
 import template from './wsc-frankenphp-utils-index.html.twig';
 
 const { Component, Mixin } = Shopware;
@@ -37,7 +46,7 @@ Component.register('wsc-frankenphp-utils-index', {
             try {
                 const data = await this.callApi('/wsc-frankenphp/restart');
                 this.handleResult(data);
-            } catch (e) {
+            } catch {
                 this.showError(this.$tc('wsc-frankenphp-utils.notifications.restartError'));
             } finally {
                 this.isLoadingRestart = false;
@@ -51,7 +60,7 @@ Component.register('wsc-frankenphp-utils-index', {
             try {
                 const data = await this.callApi('/wsc-frankenphp/full-deploy');
                 this.handleResult(data);
-            } catch (e) {
+            } catch {
                 this.showError(this.$tc('wsc-frankenphp-utils.notifications.fullDeployError'));
             } finally {
                 this.isLoadingFullDeploy = false;
@@ -67,7 +76,7 @@ Component.register('wsc-frankenphp-utils-index', {
                     { headers: { Authorization: `Bearer ${token}` } }
                 );
                 this.lastStatus = response.data.status;
-            } catch (e) {
+            } catch {
                 this.lastStatus = null;
             }
         },
