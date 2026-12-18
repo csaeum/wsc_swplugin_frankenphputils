@@ -1,7 +1,7 @@
 {
     "name": "wsc/wsc-swplugin-frankenphputils",
     "description": "WSC FrankenPHP Utils - Automatischer Worker-Neustart bei Plugin-Lifecycle-Events",
-    "version": "2026.12.2",
+    "version": "2026.12.3",
     "type": "shopware-platform-plugin",
     "license": "AGPL-3.0-or-later",
     "authors": [
